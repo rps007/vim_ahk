@@ -2,7 +2,8 @@
 /::
 {
   SendInput("^f")
-  Vim.State.SetMode("Insert")
+  ; Keep focus in app search UI (Word can lose it when caret refresh refocuses).
+  Vim.State.SetMode("Insert", 0, 0, -1, false)
 }
 
 *::
@@ -13,7 +14,8 @@
   ClipWait(1)
   SendInput("^f^v!f")
   A_Clipboard := ClipSaved
-  Vim.State.SetMode("Insert")
+  ; Keep focus in app search UI (Word can lose it when caret refresh refocuses).
+  Vim.State.SetMode("Insert", 0, 0, -1, false)
 }
 
 n::SendInput("{F3}")
