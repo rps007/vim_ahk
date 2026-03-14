@@ -33,8 +33,10 @@ class VimSetting Extends VimGui{
 
     ; Tab 1: Keys
     this.Tab.UseTab(1)
+    generalKeyCheckboxes := ["VimEscNormal", "VimSendEscNormal", "VimLongEscNormal", "VimCtrlBracketToEsc", "VimCtrlBracketNormal", "VimSendCtrlBracketNormal", "VimLongCtrlBracketNormal", "VimRestoreIME", "VimChangeCaretWidth"]
+    insertJCheckboxes := ["VimJJ", "VimJH", "VimJL", "VimJN", "VimJF", "VimJG"]
     this.Obj.AddText("X+0 Y+0 Section", "")
-    for i, k in this.Vim.Checkboxes {
+    for i, k in generalKeyCheckboxes {
       x := (inStr(k, "Long") or inStr(k, "Send")) ? "30" : "10"
       this.AddConf("Checkbox", k, "XS+" x " Y+6", this.Vim.GetDescription(k), True)
       this.Obj[k].Value := this.Vim.GetVal(k)
@@ -43,6 +45,11 @@ class VimSetting Extends VimGui{
     this.AddConf("Edit", "VimTwoLetter", "XS+10 Y+5 R4 W100 Multi", StrReplace(this.Vim.GetVal("VimTwoLetter"), this.Vim.GroupDel, "`n", 0, , -1), True)
     this.AddConf("Text", "VimDisableUnused", "XS+10 Y+15")
     this.AddConf("DDL", "VimDisableUnused", "X+5 YP-4 W40 Choose" this.Vim.GetVal("VimDisableUnused"), [1, 2, 3], True)
+    this.Obj.AddText("XS+240 YS Section", "")
+    for i, k in insertJCheckboxes {
+      this.AddConf("Checkbox", k, "XS+10 Y+6", this.Vim.GetDescription(k), True)
+      this.Obj[k].Value := this.Vim.GetVal(k)
+    }
 
     ; Tab 2: Applications (Merged with Matching & Lists)
     this.Tab.UseTab(2)

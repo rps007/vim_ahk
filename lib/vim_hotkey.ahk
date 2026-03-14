@@ -2,10 +2,81 @@ class VimHotkey{
   __New(Vim){
     this.Vim := Vim
 
+    ; Built-in insert-mode j combinations.
+    this.InsertJMapConf := Map(
+      "j", "VimJJ",
+      "h", "VimJH",
+      "l", "VimJL",
+      "n", "VimJN",
+      "f", "VimJF",
+      "g", "VimJG"
+    )
+    this.InsertJMapSend := Map(
+      "j", "+^{Right}{BS}",
+      "h", "^{Left}",
+      "l", "^{Right}",
+      "n", "{Delete}",
+      "f", "{Left}",
+      "g", "{Right}"
+    )
+    this.InsertJMapEnabledObj := ObjBindMethod(this, "InsertJMapEnabled")
+    this.HandleInsertJMapObj := ObjBindMethod(this, "HandleInsertJMap")
+
     ; Two-letter normal mode
     this.TwoLetterNormalIsSet := False
     this.TwoLetterNormalArray := Array()
     this.TwoLetterNormalEnabledObj := ObjBindMethod(this, "TwoLetterNormalEnabled")
+  }
+
+  HasInsertJMapEnabled(){
+    for suffix, conf in this.InsertJMapConf {
+      if(this.Vim.Conf[conf]["val"] == 1){
+        return true
+      }
+    }
+    return false
+  }
+
+  InsertJMapEnabled(HotkeyName){
+    return this.Vim.IsVimGroup() && this.Vim.State.IsCurrentVimMode("Insert") && this.HasInsertJMapEnabled()
+  }
+
+  HandleInsertJMap(HotkeyName){
+    out := InputHook("I T0.1 V L1")
+    out.Start()
+    out.Wait()
+    if(StrLen(out.Input) != 1){
+      return
+    }
+
+    suffix := out.Input
+    if(!this.InsertJMapConf.Has(suffix)){
+      return
+    }
+
+    conf := this.InsertJMapConf[suffix]
+    if(this.Vim.Conf[conf]["val"] != 1){
+      return
+    }
+
+    SendInput("{BackSpace 2}")
+    SendInput(this.InsertJMapSend[suffix])
+  }
+
+  IsConflictingInsertJPair(Pair){
+    if(StrLen(Pair) != 2){
+      return false
+    }
+
+    key1 := SubStr(Pair, 1, 1)
+    key2 := SubStr(Pair, 2, 1)
+    if(key1 == "j" && this.InsertJMapConf.Has(key2)){
+      return this.Vim.Conf[this.InsertJMapConf[key2]]["val"] == 1
+    }
+    if(key2 == "j" && this.InsertJMapConf.Has(key1)){
+      return this.Vim.Conf[this.InsertJMapConf[key1]]["val"] == 1
+    }
+    return false
   }
 
   TwoLetterNormalEnabled(HotkeyName){
@@ -47,6 +118,9 @@ class VimHotkey{
           MsgBox("Two-letter should be exactly two letters: " A_LoopField)
           Continue
         }
+        if(this.IsConflictingInsertJPair(A_LoopField)){
+          Continue
+        }
         this.TwoLetterNormalIsSet := True
         key1 := SubStr(A_LoopField, 1, 1)
         key2 := SubStr(A_LoopField, 2, 1)
@@ -56,7 +130,14 @@ class VimHotkey{
     HotIf()
   }
 
+  SetInsertJMap(){
+    HotIf(this.InsertJMapEnabledObj)
+    HotKey("~j up", this.HandleInsertJMapObj)
+    HotIf()
+  }
+
   Set(){
+    this.SetInsertJMap()
     this.SetTwoLetterMaps()
   }
 }
