@@ -144,8 +144,13 @@ All of these can be changed from the setting menu, too.
 |VimLongCtrlBracketNormal|If 1, short press and long press of Ctrl-[ behaviors are swapped.|0|
 |VimChangeCaretWidth|If 1, check the character under the cursor before an action. Currently this is used for: `a` in the normal mode (check if the cursor is located at the end of the line).|0|
 |VimRestoreIME|If 1, IME status is restored at entering the insert mode.|1|
-|VimJJ|If 1, `jj` changes the mode to the normal mode from the insert mode.|0|
-|VimTwoLetterEsc|A list of character pairs to press together during the insert mode to get to the Normal mode.<br>For example, a value of `jf` means pressing `j` and `f` at the same time will enter the Normal mode.<br>Multiple combination can be set by separated by `,`. (e.g. `jf,jk,sd`)||
+|VimJJ|If 1, `jj` in Insert mode deletes the word to the right and stays in Insert mode.|0|
+|VimJH|If 1, `jh` in Insert mode moves the cursor one word to the left and stays in Insert mode.|0|
+|VimJL|If 1, `jl` in Insert mode moves the cursor one word to the right and stays in Insert mode.|0|
+|VimJN|If 1, `jn` in Insert mode deletes the character to the right and stays in Insert mode.|0|
+|VimJF|If 1, `jf` in Insert mode moves the cursor one character to the left and stays in Insert mode.|0|
+|VimJG|If 1, `jg` in Insert mode moves the cursor one character to the right and stays in Insert mode.|0|
+|VimTwoLetterEsc|A list of character pairs to press together during the insert mode to get to the Normal mode.<br>For example, a value of `jk` means pressing `j` and `k` at the same time will enter the Normal mode.<br>Multiple combination can be set by separated by `,`. (e.g. `jk,fd,sd`)<br>Built-in `j*` insert bindings take precedence over conflicting pairs.||
 |VimDisableUnused|Disable level of unused keys in other than the insert mode:<br><ol><li>Do not disable unused keys</li><li>Disable alphabets (+shift) and symbols</li><li>Disable all including keys with modifiers (e.g. Ctrl+Z)</li></ol>|3|
 |VimSetTitleMatchMode|SetTitleMatchMode:<br><ol><li>Start with</li><li>Contain</li><li>Exact match</li><li>Regular expression</li>|2|
 |VimSetTitleMatchModeFS|SetTitleMatchMode:<br><ol><li>Fast: Text is not detected for such edit control.</li><li>Slow: Works for all windows, but slow.</li>|Fast|
@@ -252,7 +257,12 @@ After pressing `:`, a few commands to save/quit are available.
 |Key/Commands|Function|
 |:----------:|:-------|
 |ESC/Ctrl-[| Enter the normal mode. Holding (0.5s) these keys emulate normal ESC/Ctrl-[.|
-|jj|Enter the normal mode, if enabled.|
+|jj|Delete the word to the right and stay in Insert mode, if enabled.|
+|jh|Move the cursor one word to the left and stay in Insert mode, if enabled.|
+|jl|Move the cursor one word to the right and stay in Insert mode, if enabled.|
+|jn|Delete the character to the right and stay in Insert mode, if enabled.|
+|jf|Move the cursor one character to the left and stay in Insert mode, if enabled.|
+|jg|Move the cursor one character to the right and stay in Insert mode, if enabled.|
 |Custom two letters|If two-letter mapping is set.|
 
 ESC/Ctrl-[ switch off IME if IME is on.

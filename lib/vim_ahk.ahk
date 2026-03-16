@@ -116,11 +116,26 @@ class VimAhk{
       , "Restore IME status at entering the insert mode"
       , "Save the IME status in the insert mode, and restore it at entering the insert mode.")
     this.AddToConf("VimJJ", 0, 0
-      , "JJ to enter the normal mode"
-      , "Use JJ to enter the normal mode.")
+      , "JJ to delete the word to the right"
+      , "Use JJ in Insert mode to delete the word to the right and stay in Insert mode.")
+    this.AddToConf("VimJH", 0, 0
+      , "JH to move one word left"
+      , "Use JH in Insert mode to move the cursor one word left and stay in Insert mode.")
+    this.AddToConf("VimJL", 0, 0
+      , "JL to move one word right"
+      , "Use JL in Insert mode to move the cursor one word right and stay in Insert mode.")
+    this.AddToConf("VimJN", 0, 0
+      , "JN to delete the character to the right"
+      , "Use JN in Insert mode to delete the character to the right and stay in Insert mode.")
+    this.AddToConf("VimJF", 0, 0
+      , "JF to move one character left"
+      , "Use JF in Insert mode to move the cursor one character left and stay in Insert mode.")
+    this.AddToConf("VimJG", 0, 0
+      , "JG to move one character right"
+      , "Use JG in Insert mode to move the cursor one character right and stay in Insert mode.")
     this.AddToConf("VimTwoLetter", "", ""
       , "Two-letter to enter the normal mode"
-      , "When these two letters are pressed together in insert mode, enters the normal mode.`n`nSet one per line, exactly two letters per line.`nThe two letters must be different.")
+      , "When these two letters are pressed together in insert mode, enters the normal mode.`n`nSet one per line, exactly two letters per line.`nThe two letters must be different.`nBuilt-in J combinations take precedence over conflicting pairs.")
     this.AddToConf("VimDisableUnused", 1, 1
       , "Disable unused keys in the normal mode"
       , "1: Do not disable unused keys`n2: Disable alphabets (+shift) and symbols`n3: Disable all including keys with modifiers (e.g. Ctrl+Z)")
@@ -143,7 +158,7 @@ class VimAhk{
       , "Application list"
       , "Set one application per line.`n`nIt can be any of Window Title, Class or Process.`nYou can check these values by Window Spy (in the right click menu of tray icon).")
 
-    this.CheckBoxes := ["VimEscNormal", "VimSendEscNormal", "VimLongEscNormal", "VimCtrlBracketToEsc", "VimCtrlBracketNormal", "VimSendCtrlBracketNormal", "VimLongCtrlBracketNormal", "VimRestoreIME", "VimJJ", "VimChangeCaretWidth"]
+    this.CheckBoxes := ["VimEscNormal", "VimSendEscNormal", "VimLongEscNormal", "VimCtrlBracketToEsc", "VimCtrlBracketNormal", "VimSendCtrlBracketNormal", "VimLongCtrlBracketNormal", "VimRestoreIME", "VimChangeCaretWidth", "VimJJ", "VimJH", "VimJL", "VimJN", "VimJF", "VimJG"]
 
     ; Initialize
     this.Initialize()
