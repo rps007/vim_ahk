@@ -33,7 +33,7 @@ class VimSetting Extends VimGui{
 
     ; Tab 1: Keys
     this.Tab.UseTab(1)
-    generalKeyCheckboxes := ["VimEscNormal", "VimSendEscNormal", "VimLongEscNormal", "VimCtrlBracketToEsc", "VimCtrlBracketNormal", "VimSendCtrlBracketNormal", "VimLongCtrlBracketNormal", "VimRestoreIME", "VimChangeCaretWidth"]
+    generalKeyCheckboxes := ["VimEscNormal", "VimSendEscNormal", "VimLongEscNormal", "VimCtrlBracketToEsc", "VimCtrlBracketNormal", "VimSendCtrlBracketNormal", "VimLongCtrlBracketNormal", "VimCapsLockNormal", "VimRestoreIME", "VimChangeCaretWidth"]
     insertJCheckboxes := ["VimJJ", "VimJH", "VimJL", "VimJN", "VimJF", "VimJG"]
     this.Obj.AddText("X+0 Y+0 Section", "")
     for i, k in generalKeyCheckboxes {

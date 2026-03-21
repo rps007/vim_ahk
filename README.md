@@ -142,6 +142,7 @@ All of these can be changed from the setting menu, too.
 |VimCtrlBracketNormal|If 1, pushing Ctrl-[ sets the normal mode, while long press Ctrl-[ sends Ctrl-[.|1|
 |VimSendCtrlBracketNormal|If 1, short press Ctrl-[ send Ctrl-[ in the normal mode.|0|
 |VimLongCtrlBracketNormal|If 1, short press and long press of Ctrl-[ behaviors are swapped.|0|
+|VimCapsLockNormal|If 1, CapsLock in Insert mode enters the normal mode without toggling CapsLock.|0|
 |VimChangeCaretWidth|If 1, check the character under the cursor before an action. Currently this is used for: `a` in the normal mode (check if the cursor is located at the end of the line).|0|
 |VimRestoreIME|If 1, IME status is restored at entering the insert mode.|1|
 |VimJJ|If 1, `jj` in Insert mode deletes the word to the right and stays in Insert mode.|0|
@@ -257,6 +258,7 @@ After pressing `:`, a few commands to save/quit are available.
 |Key/Commands|Function|
 |:----------:|:-------|
 |ESC/Ctrl-[| Enter the normal mode. Holding (0.5s) these keys emulate normal ESC/Ctrl-[.|
+|CapsLock|Enter the normal mode without toggling CapsLock, if enabled.|
 |jj|Delete the word to the right and stay in Insert mode, if enabled.|
 |jh|Move the cursor one word to the left and stay in Insert mode, if enabled.|
 |jl|Move the cursor one word to the right and stay in Insert mode, if enabled.|

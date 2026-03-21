@@ -109,6 +109,9 @@ class VimAhk{
     this.AddToConf("VimLongCtrlBracketNormal", 0, 0
       , "Long press Ctrl-[ to enter the normal mode:"
       , "Swap short press and long press behaviors for Ctrl-[.`nEnable Ctrl-[ to enter the normal mode first.")
+    this.AddToConf("VimCapsLockNormal", 0, 0
+      , "CapsLock to enter the normal mode"
+      , "Use CapsLock in Insert mode to enter the normal mode without toggling CapsLock.")
     this.AddToConf("VimChangeCaretWidth", 0, 0
       , "Change to thick text caret when in normal mode"
       , "When entering normal mode, sets the text cursor/caret to a thick bar, then sets back to thin when exiting normal mode.`nDoesn't work with all windows, and causes the current window to briefly lose focus when changing mode.")
@@ -158,7 +161,7 @@ class VimAhk{
       , "Application list"
       , "Set one application per line.`n`nIt can be any of Window Title, Class or Process.`nYou can check these values by Window Spy (in the right click menu of tray icon).")
 
-    this.CheckBoxes := ["VimEscNormal", "VimSendEscNormal", "VimLongEscNormal", "VimCtrlBracketToEsc", "VimCtrlBracketNormal", "VimSendCtrlBracketNormal", "VimLongCtrlBracketNormal", "VimRestoreIME", "VimChangeCaretWidth", "VimJJ", "VimJH", "VimJL", "VimJN", "VimJF", "VimJG"]
+    this.CheckBoxes := ["VimEscNormal", "VimSendEscNormal", "VimLongEscNormal", "VimCtrlBracketToEsc", "VimCtrlBracketNormal", "VimSendCtrlBracketNormal", "VimLongCtrlBracketNormal", "VimCapsLockNormal", "VimRestoreIME", "VimChangeCaretWidth", "VimJJ", "VimJH", "VimJL", "VimJN", "VimJF", "VimJG"]
 
     ; Initialize
     this.Initialize()
