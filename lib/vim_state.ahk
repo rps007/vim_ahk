@@ -47,7 +47,9 @@
     this.CheckMode(4, , , , 1)
   }
 
-  SetMode(Mode:="", g:=0, n:=0, LineCopy:=-1){
+  ; ApplyCaret=false is used by actions like "/" search where changing focus
+  ; to refresh caret width can steal focus from a search UI (e.g. Word).
+  SetMode(Mode:="", g:=0, n:=0, LineCopy:=-1, ApplyCaret:=true){
     this.CheckValidMode(Mode)
     if(Mode != ""){
       this.Mode := Mode
@@ -55,7 +57,9 @@
         VIM_IME_SET(this.LastIME)
       }
       this.Vim.Icon.SetIcon(this.Mode, this.Vim.Conf["VimIconCheckInterval"]["val"])
-      this.Vim.Caret.SetCaret(this.Mode)
+      if (ApplyCaret){
+        this.Vim.Caret.SetCaret(this.Mode)
+      }
     }
     if(g != -1){
       this.g := g
