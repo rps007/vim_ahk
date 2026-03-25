@@ -41,6 +41,15 @@ class VimHotkey{
     return this.Vim.IsVimGroup() && this.Vim.State.IsCurrentVimMode("Insert") && this.HasInsertJMapEnabled()
   }
 
+  GetInsertJMapSend(suffix){
+    ; Word reliably handles forward word deletion via Ctrl+Delete, while the
+    ; generic select-next-word then Backspace sequence can be ignored there.
+    if(suffix == "j" && WinActive("ahk_exe winword.exe")){
+      return "^{Delete}"
+    }
+    return this.InsertJMapSend[suffix]
+  }
+
   HandleInsertJMap(HotkeyName){
     out := InputHook("I T0.1 V L1")
     out.Start()
@@ -60,7 +69,7 @@ class VimHotkey{
     }
 
     SendInput("{BackSpace 2}")
-    SendInput(this.InsertJMapSend[suffix])
+    SendInput(this.GetInsertJMapSend(suffix))
   }
 
   IsConflictingInsertJPair(Pair){
@@ -84,24 +93,25 @@ class VimHotkey{
   }
 
   TwoLetterEnterNormal(EndKey, HotkeyName){
-    Out := InputHook("I T0.1 V L1", EndKey)
+    Out := InputHook("I T0.1 V L1")
     Out.Start()
-    EndReason := Out.Wait()
-    if(EndReason == "EndKey"){
+    Out.Wait()
+    if(Out.Input == EndKey){
       SendInput("{BackSpace 2}")
-      Vim.State.SetNormal()
+      this.Vim.State.SetNormal()
     }
   }
 
   SetTwoLetterMap(Key1, Key2){
-    SendSame := ObjBindMethod(this, "SendSame")
     EnterNormal := ObjBindMethod(this, "TwoLetterEnterNormal")
     EnterNormal1 := EnterNormal.Bind(Key2)
     EnterNormal2 := EnterNormal.Bind(Key1)
-    HotKey("~" Key1, EnterNormal1)
-    HotKey("~" Key2, EnterNormal2)
-    this.TwoLetterNormalArray.Push(key1)
-    this.TwoLetterNormalArray.Push(key2)
+    HotKey1 := "~" Key1
+    HotKey2 := "~" Key2
+    HotKey(HotKey1, EnterNormal1)
+    HotKey(HotKey2, EnterNormal2)
+    this.TwoLetterNormalArray.Push(HotKey1)
+    this.TwoLetterNormalArray.Push(HotKey2)
   }
 
   SetTwoLetterMaps() {
