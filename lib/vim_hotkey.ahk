@@ -21,6 +21,8 @@ class VimHotkey{
     )
     this.InsertJMapEnabledObj := ObjBindMethod(this, "InsertJMapEnabled")
     this.HandleInsertJMapObj := ObjBindMethod(this, "HandleInsertJMap")
+    this.WordInsertBackspaceEnabledObj := ObjBindMethod(this, "WordInsertBackspaceEnabled")
+    this.HandleWordInsertBackspaceObj := ObjBindMethod(this, "HandleWordInsertBackspace")
 
     ; Two-letter normal mode
     this.TwoLetterNormalIsSet := False
@@ -70,6 +72,52 @@ class VimHotkey{
 
     SendInput("{BackSpace 2}")
     SendInput(this.GetInsertJMapSend(suffix))
+  }
+
+  WordInsertBackspaceEnabled(HotkeyName){
+    return this.Vim.IsVimGroup() && this.Vim.State.IsCurrentVimMode("Insert") && WinActive("ahk_exe winword.exe")
+  }
+
+  TryGetWordSelection(){
+    try {
+      word := ComObjActive("Word.Application")
+      if !word {
+        return ""
+      }
+      selection := word.Selection
+      if !selection {
+        return ""
+      }
+      return selection
+    } catch Error {
+      return ""
+    }
+  }
+
+  WordHasSelection(){
+    selection := this.TryGetWordSelection()
+    if !selection {
+      return false
+    }
+    try {
+      return selection.Range.Start != selection.Range.End
+    } catch Error {
+      return false
+    }
+  }
+
+  HandleWordInsertBackspace(HotkeyName){
+    if(this.WordHasSelection()){
+      selection := this.TryGetWordSelection()
+      if selection {
+        try {
+          selection.Delete()
+          return
+        } catch Error {
+        }
+      }
+    }
+    SendInput("{BackSpace}")
   }
 
   IsConflictingInsertJPair(Pair){
@@ -146,8 +194,15 @@ class VimHotkey{
     HotIf()
   }
 
+  SetWordInsertBackspace(){
+    HotIf(this.WordInsertBackspaceEnabledObj)
+    HotKey("$BackSpace", this.HandleWordInsertBackspaceObj)
+    HotIf()
+  }
+
   Set(){
     this.SetInsertJMap()
+    this.SetWordInsertBackspace()
     this.SetTwoLetterMaps()
   }
 }

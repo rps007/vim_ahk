@@ -21,11 +21,13 @@ class VimCaret{
     }else{
       Width := this.caretwidths["Default"]
     }
-    this.SetCaretWidth(Width)
+    ; Entering Insert with a live selection should not blur/refocus the editor,
+    ; otherwise the selection can collapse before Backspace/Delete is handled.
+    this.SetCaretWidth(Width, !this.Vim.State.IsCurrentVimMode("Insert"))
   }
 
   ; Expects argument "Width" in hex
-  SetCaretWidth(Width){
+  SetCaretWidth(Width, Refresh:=true){
     CARETWIDTH := Width
     ; SPI := SystemParametersInfo
     SPI_SETCARETWIDTH := 0x2007
@@ -33,8 +35,10 @@ class VimCaret{
     SPIF_SENDCHANGE := 0x02
     fWinIni := SPIF_UPDATEINIFILE | SPIF_SENDCHANGE
     DllCall("SystemParametersInfo", "UInt", SPI_SETCARETWIDTH, "UInt", 0, "UInt", CARETWIDTH, "UInt", fWinIni)
-    ; Switch focus to another window and back to update caret Width
-    this.Refocus()
+    if (Refresh){
+      ; Switch focus to another window and back to update caret Width.
+      this.Refocus()
+    }
   }
 
   Refocus(){
